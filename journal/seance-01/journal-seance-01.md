@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003575 |
 | **Nom et prénom** | RAKOTOARISOA Miarintsoa Fitia Arindranjanahary |
 | **Date** |21/12/20026 |
-| **Durée réelle** | |
+| **Durée réelle** |4h |
 | **Dépôt public** | https://github.com/ArindraMiarintsoa/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** |Séance 1 : B Style.css |
 
 ---
 
