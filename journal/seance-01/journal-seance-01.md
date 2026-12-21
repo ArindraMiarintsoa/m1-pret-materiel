@@ -38,7 +38,7 @@ Une ligne par étape, remplie pendant le travail.
 |22:45 | 3 |habiller avec Bootstrap termine |savoir les classes a utiliser |prompt et documentation bootstrap |
 |23:30 | 4 |capture d ecran | | |
 |23:50: | 5 |creer detail.html | | |
-| | 6 | | | |
+|00:20 | 6 |definir les couleur primaire de Bootstrap dans style.css | | |
 
 ### Questions posées par le TP
 
