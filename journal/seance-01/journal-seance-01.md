@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 |20:15 | 1 |Completer liste.html, ajoute des autres equipements | | |
 |20:25 | 2 |completer formualire.html en-tete ,navigation ,pieds de page ,main    | | |
-| | 3 | | | |
+|20:45 | 3 |amelioration navigation : Barre responsive avec marque, 2 liens, bouton de repli sur mobile, lien de la page courante visible par bootstrap  | voir quels sont les classes a utilises et ou les mettres|classes navbar, navbar-expand-lg, navbar-brand, navbar-nav et ms-auto pour structurer la navigation. Ajout de navbar-toggler et collapse navbar-collapse pour rendre le menu repliable sur mobile, puis de active pour identifier la page courante |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -62,17 +62,21 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : 3 
 - **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Prompt envoyé** : a quoi sert class="navbar navbar-expand-lg bg-body-tertiary" et  class="navbar-nav ms-auto" ?
+- **Réponse retenue** (résumé) : navbar	 : Applique la structure et le style d'une barre de navigation Bootstrap.
+navbar-expand-lg : Affiche le menu déplié horizontalement à partir de 992 px. En dessous, il peut se replier si le mécanisme de repli est configuré.
+bg-body-tertiary : Applique une couleur de fond secondaire et discrète, selon le thème Bootstrap
+navbar-nav : Organise et adapte les liens à la barre de navigation.
+ms-auto	: Applique une marge automatique au début de l'élément, repoussant les liens vers la droite dans une disposition horizontale.
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Apprentissage** (une phrase, avec vos mots) : amelioration navigation par des classes bootstrap . 
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 
 - **Essai seul avant le prompt** :
 - **Prompt envoyé** :
 - **Réponse retenue** :
