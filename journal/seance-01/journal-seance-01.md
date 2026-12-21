@@ -76,15 +76,35 @@ ms-auto	: Applique une marge automatique au début de l'élément, repoussant le
 
 ### Échange n° 2
 
-- **Partie / niveau** : 
+- **Partie / niveau** : 3
 - **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Prompt envoyé** : quelles sont les classes dans bootstrap utilise pour la mise en page 
+- **Réponse retenue** : container : Conteneur centré dont la largeur maximale s'adapte à l'écran.
+container-fluid : Conteneur occupant toute la largeur disponible
+mt-3 : Marge supérieure
+mb-3 : Marge inférieure
+my-3 : Marges supérieure et inférieure
+py-3: Espacement intérieur supérieur et inférieur
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
-- **Apprentissage** :
+- **Apprentissage** : mise en page avec bootstrap
 
 
+### Échange n° 3
+
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : donne moi le lien bootstrap ( documentation pour voir les classes a utilise pour affiché en pastille de couleur)
+- **Réponse retenue** : Les classes Bootstrap à utiliser :
+badge : Crée une étiquette
+rounded-pill : Donne une forme arrondie.
+text-bg-success: Fond vert
+text-bg-danger	: Fond rouge
+text-bg-warning	: Fond jaune-orangé
+Documentation : Bootstrap — Badges.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : utilisation du component badge
 
 ---
 
