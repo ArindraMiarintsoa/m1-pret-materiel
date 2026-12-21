@@ -35,6 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 |20:15 | 1 |Completer liste.html, ajoute des autres equipements | | |
 |20:25 | 2 |completer formualire.html en-tete ,navigation ,pieds de page ,main    | | |
 |20:45 | 3 |amelioration navigation : Barre responsive avec marque, 2 liens, bouton de repli sur mobile, lien de la page courante visible par bootstrap  | voir quels sont les classes a utilises et ou les mettres|classes navbar, navbar-expand-lg, navbar-brand, navbar-nav et ms-auto pour structurer la navigation. Ajout de navbar-toggler et collapse navbar-collapse pour rendre le menu repliable sur mobile, puis de active pour identifier la page courante |
+|22:45 | 3 |habiller avec Bootstrap termine |savoir les classes a utiliser |prompt et documentation bootstrap |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -112,7 +113,8 @@ Documentation : Bootstrap — Badges.
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+|Les deux champs de date superposé |Les deux champs étaient placés dans une seule colonne col-md-6, sans conteneur row |Création d'une row contenant deux colonnes distinctes col-md-6 |Respecter la structure du Grid System Bootstrap|
+|La liste déroulante n'occupait pas toute la largeu |Absence de la classe Bootstrap adaptée |Ajout de form-select sur la balise select |Utiliser les classes adaptées à chaque type de champ|
 
 ---
 
