@@ -120,19 +120,11 @@ Documentation : Bootstrap — Badges.
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) :B
+- **Démarche suivie** : mettre les variables css de bootstrap dans style.css avec les 2 couleurs 
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : modfications insuffisante , pour personaliser, car les variables sont assez globale 
 
-Pour le défi C (Tailwind), complétez la comparaison :
-
-| Critère | Bootstrap | Tailwind |
-|---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
 
 ---
 
@@ -140,47 +132,50 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> header : en-tete de page 
+> main : contenu principal
+> nav : zone de navigation
+> footer : pied de page
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> permet de relier le label à son champ et de sélectionner le champ en cliquant sur le label
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+>En 500 px l’élément occupe toute la largeur et en 900 px l’élément occupe la moitié de la largeur
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+>container centre le contenu et limite sa largeur et container-fluid : occupe toute la largeur disponible.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> style.css
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+>gagner du temps , ca alourdit la page 
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : structure d une page html ,grille Bootstrap 
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 25
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☐ | ☒ |
+| Tests responsive | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
