@@ -36,8 +36,8 @@ Une ligne par étape, remplie pendant le travail.
 |20:25 | 2 |completer formualire.html en-tete ,navigation ,pieds de page ,main    | | |
 |20:45 | 3 |amelioration navigation : Barre responsive avec marque, 2 liens, bouton de repli sur mobile, lien de la page courante visible par bootstrap  | voir quels sont les classes a utilises et ou les mettres|classes navbar, navbar-expand-lg, navbar-brand, navbar-nav et ms-auto pour structurer la navigation. Ajout de navbar-toggler et collapse navbar-collapse pour rendre le menu repliable sur mobile, puis de active pour identifier la page courante |
 |22:45 | 3 |habiller avec Bootstrap termine |savoir les classes a utiliser |prompt et documentation bootstrap |
-| | 4 | | | |
-| | 5 | | | |
+|23:30 | 4 |capture d ecran | | |
+|23:50: | 5 |creer detail.html | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -53,7 +53,7 @@ On separe thead et tbody pour structurer semantiquement un tableau html
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : 992 px , la classe navbar-expand-lg. 
 
 ---
 
