@@ -37,8 +37,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |19:45 | 3 |formulaire.php  | | |
 |20:30 | 4 |detail.php | | |
 |20:40 | 5 |inc: header et footer| | |
-|21:00 | 6 | | | |
-| | 7 | | | |
+|21:00 | 6 |experience injection sql et faille XSS | | |
+|21:30 | 7 | | | |
 
 ### Questions posées par le TP
 
@@ -60,7 +60,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : comportement : une alerte « XSS » s'affiche, car le navigateur exécute le code JavaScript saisi au lieu de l'afficher comme du texte, Non, les requêtes préparées protègent contre les injections SQL et l'échappement HTML contre les XSS
 
 ---
 
