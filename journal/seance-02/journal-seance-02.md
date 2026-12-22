@@ -34,9 +34,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |15:40 | 1 |Completion du schema.sql| | |
 |15:45 | 1 |Completion init.php et db.php|savoir les commandes pour faire executer une requete|prompt pour savoir utiliser fetchcolumn |
 |16:30 | 2 |Completion liste.php | | |
-|19:45 | 3 |formulaire.php  || |
-|20:30 | 4 | | | |
-| | 5 | | | |
+|19:45 | 3 |formulaire.php  | | |
+|20:30 | 4 |detail.php | | |
+|20:40 | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
 

@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             $sql2->execute(['id' => $id]);
             $pdo->commit();
-            header('Location: liste.php');
+            header('Location: detail.php?id=' . $id);
             exit;
         } catch (\Throwable $th) {
             if ($pdo->inTransaction()) {
