@@ -12,6 +12,7 @@ $equipements = $pdo->query(
     $erreurs = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) ($_POST['equipement'] ?? 0);
+    $id_selectionne = $id;
     $emprunteur = $_POST['emprunteur'] ?? '';
     $email = $_POST['email'] ?? '';
     $date_sortie = $_POST['date_sortie'] ?? '';
@@ -35,18 +36,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs[] = 'equiment inexistant ou indisponible';
     }
     if(empty($erreurs)){
-        $sql = $pdo->prepare(
-        "INSERT INTO prets
-        (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
-        VALUES (?, ?, ?, ?, ?, ?)"
-        );
-        $sql->execute([$id,$emprunteur, $email,$date_sortie,$date_retour_prevue,$remarques]);
-    
-        $sql2 = $pdo->prepare(
-        "UPDATE equipements SET etat = 'Prêté' WHERE id = :id"
-        );
-    
-        $sql2->execute(['id' => $id]);
+        try {
+            $pdo->beginTransaction();
+            $sql = $pdo->prepare(
+            "INSERT INTO prets
+            (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
+            VALUES (?, ?, ?, ?, ?, ?)"
+            );
+            $sql->execute([$id,$emprunteur, $email,$date_sortie,$date_retour_prevue,$remarques]);
+        
+            $sql2 = $pdo->prepare(
+            "UPDATE equipements SET etat = 'Prêté' WHERE id = :id"
+            );
+            $sql2->execute(['id' => $id]);
+            $pdo->commit();
+            header('Location: liste.php');
+            exit;
+        } catch (\Throwable $th) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $erreurs[] = "Erreur lors de l'enregistrement du prêt.";
+        }
     }
 }   
 
@@ -99,16 +110,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <form action="formulaire.php" method="post">
                     <div class="mb-3">
                         <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-                        <input type="text" class="form-control" id="emprunteur" name="emprunteur" required>
+                        <input type="text" class="form-control" id="emprunteur" name="emprunteur" value="<?= e($emprunteur ?? '') ?>" required>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">E-mail</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
+                        <input type="email" class="form-control" id="email" name="email" value="<?= e($email ?? '') ?>" required>
                     </div>
                     <div class="mb-3">
                         <label for="equipement" class="form-label">Équipement</label>
                         <select name="equipement" class="form-select" required>
-                            <!-- <option value="">Choisir un équipement</option> -->
                             <?php foreach ($equipements as $eq): ?>
                                 <option value="<?= (int) $eq['id'] ?>"
                                     <?= $eq['id'] == $id_selectionne ? 'selected' : '' ?>>
@@ -120,16 +130,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="date_sortie" class="form-label" >Date de sortie</label>
-                            <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+                            <input type="date" class="form-control" id="date_sortie" name="date_sortie" value="<?= e($date_sortie ?? '') ?>" required>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="date_retour" class="form-label">Retour prévu</label>
-                            <input type="date" class="form-control" id="date_retour" name="date_retour" required>
+                            <input type="date" class="form-control" id="date_retour" name="date_retour" value="<?= e($date_retour_prevue ?? '') ?>"  required>
                         </div>
                     </div>
                     <div class="mb-3">
                         <label for="remarques" class="form-label">Remarques</label>
-                        <textarea id="remarques" name="remarques" class="form-control" rows="3"></textarea>
+                        <textarea id="remarques" name="remarques" class="form-control" rows="3"><?= e($remarques ?? '') ?></textarea>
                     </div>
 
                     <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
