@@ -34,6 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |15:40 | 1 |Completion du schema.sql| | |
 |15:45 | 1 |Completion init.php et db.php|savoir les commandes pour faire executer une requete|prompt pour savoir utiliser fetchcolumn |
 |16:30 | 2 |Completion liste.php | | |
+|19:15 | 3 |20:10 |formulaire.php | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -47,11 +48,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :Pas de difference , pour que l id dans l url est bien int
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Avec la redirection, F5 actualise seulement la liste. Sans redirection, le navigateur demande de renvoyer le formulaire
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +68,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide |Les messages d'erreur s'affichent |Oui |
+| E-mail invalide |Un message d'erreur s'affiche |Oui |
+| Retour antérieur à la sortie |	Un message d'erreur s'affiche |Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié |modifié	Le prêt est enregistre et l'etat passe prete |Oui |
+| Actualisation (F5) après enregistrement |La liste s'actualise sans renvoyer le formulaire |Oui|
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |Un message d'erreur s'affiche et le pret n'est pas enregistre | oui|
 
 ---
 
@@ -153,13 +154,40 @@ $equipements = $stmt->fetchAll();
 
 ### Échange n° 5
 
-- **Partie / niveau** : 1
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** : quand est ce qu un .sqllite est versionnee ?
-- **Réponse retenue** : Il est versionné lorsqu'il est enregistré dans un commit Git.
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 
+- **Prompt envoyé** : comment utiliser get pour revcevoir une donnee id int venant un autre page 
+- **Réponse retenue** : $id = (int) ($_GET['id'] ?? 0);
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
-- **Apprentissage** : savoir 
+- **Apprentissage** : utilisation du methode get 
+
+### Échange n° 6
+
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 
+- **Prompt envoyé** : comment verifier que c est bien inserer dans la base sqlite
+- **Réponse retenue** : php -r "require 'inc/db.php'; print_r(connecter()->query('SELECT * FROM prets')->fetchAll());"
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : select dans la base sqllite
+
+### Échange n° 7
+
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 
+- **Prompt envoyé** : comment faire une transaction avec pdo
+- **Réponse retenue** : beginTransaction()	Démarre la transaction
+commit()	Valide définitivement les opérations
+rollBack()	Annule les opérations
+- try : tente d'exécuter les opérations.
+- catch : intercepte une éventuelle exception SQL.
+- commit() : est atteint uniquement si les deux requêtes réussissent.
+- rollBack() : annule les modifications si une requête échoue.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : transaction avec pdo
+
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
