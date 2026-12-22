@@ -8,7 +8,7 @@
 | **Durée réelle** |4h|
 | **Dépôt public** |https://github.com/ArindraMiarintsoa/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** |9fcc91a - Seance 2 : finalisation journal |
 | **Système et version de PHP** |Windows 11, PHP 8.3.38 |
 
 ---
@@ -38,7 +38,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |20:30 | 4 |detail.php | | |
 |20:40 | 5 |inc: header et footer| | |
 |21:00 | 6 |experience injection sql et faille XSS | | |
-|21:20 | 7 |Tableau de bord index.pho | | |
+|21:20 | 7 |Tableau de bord index.php | | |
 
 ### Questions posées par le TP
 
