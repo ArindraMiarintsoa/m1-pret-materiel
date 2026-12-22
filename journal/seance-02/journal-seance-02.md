@@ -5,7 +5,7 @@
 | **Numéro ETU** |ETU003575|
 | **Nom et prénom** |RAKOTOARISOA Miarintsoa Fitia Arindranjanahary |
 | **Date** |22/12/2026|
-| **Durée réelle** | |
+| **Durée réelle** |4h|
 | **Dépôt public** |https://github.com/ArindraMiarintsoa/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
@@ -201,7 +201,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+|PDOException: SQLSTATE[HY000]: General error: 25 column index out of range (formulaire.php, ligne 23) |7 valeurs pour 6 parametres SQL |Suppression du null en trop |Verifier le nombre de parametres |
+|PHP Parse error: Unclosed '(' in Command line code on line 1|Mauvaise gestion des guillemets dans PowerShell|Correction des guillemets|Verifier la syntaxe de la commande|
 
 ---
 
@@ -226,43 +227,43 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+>htmlspecialchars transforme les caracteres speciaux HTML pour eviter les failles XSS lors de l'affichage
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+>pour eviter de renvoyer le formulaire lors de l'actualisation de la page
 
 **5. Différence entre `include` et `require`**
 
-> 
+>include continue l'execution si le fichier est introuvable, alors que require l'arrete
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+>le code PHP, SQL et HTML est dans un meme fichier ,repetition des codes dans les fichiers (appel connecter()) 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : injection sql et faille XSS
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1.Le code PHP, SQL et HTML est melange dans les memes fichiers
+  2.requetes SQL se repetent dans plusieurs pages
+  3.gestion des erreurs est faite separement dans chaque page.
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☒ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
