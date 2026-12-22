@@ -32,8 +32,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |15:40 | 1 |Completion du schema.sql| | |
-|15:45 | 1 |Completion init.php et db.php| | |
-|16:02 | 1 | | | |
+|15:45 | 1 |Completion init.php et db.php|savoir les commandes pour faire executer une requete|prompt pour savoir utiliser fetchcolumn |
+|16:30 | 2 |Completion liste.php | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : premiere execution cree les tables et donnees , la deuxieme execution supprime d abord les tables existante avant de les recreer avec les donnees . PDO::ERRMODE_EXCEPTION permet de faire une exception s il y a erreur SQL . le fichier .sqlite n est pas versionee car il est exclu du git par le fichier .gitignore
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -150,6 +150,16 @@ echo "Base créée : $nb équipements\n";
 $equipements = $stmt->fetchAll();
 - **Vérification effectuée** :
 - **Apprentissage** : faire et executer une requete 
+
+### Échange n° 5
+
+- **Partie / niveau** : 1
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : quand est ce qu un .sqllite est versionnee ?
+- **Réponse retenue** : Il est versionné lorsqu'il est enregistré dans un commit Git.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : savoir 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
