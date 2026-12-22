@@ -38,7 +38,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |20:30 | 4 |detail.php | | |
 |20:40 | 5 |inc: header et footer| | |
 |21:00 | 6 |experience injection sql et faille XSS | | |
-|21:30 | 7 | | | |
+|21:20 | 7 |Tableau de bord index.pho | | |
 
 ### Questions posées par le TP
 
@@ -91,11 +91,11 @@ $sql->execute(['q' => $q]);
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** :<?= $pret['emprunteur'] ?>
+- **Valeur enregistrée** :<script>alert('XSS')</script>
+- **Comportement observé dans la page** :Une alerte « XSS » s'affiche
+- **Explication** :Le navigateur interprète et exécute le code JavaScript
+- **Correction appliquée et résultat** :Ajout de <?= e($pret['emprunteur']) ?> , le code s'affiche comme du texte sans être exécuté
 
 ---
 
@@ -207,10 +207,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : requête SQL avec COUNT(*) et GROUP BY
+- **Résultat** (captures dans `journal/seance-02/captures/`) :nombre d'équipements pour chaque état
+- **Limites constatées** :états qui ne contiennent aucun équipement ne sont pas affichés
 
 ---
 
@@ -218,11 +218,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET sert a recuperer des donnee (ex: rechercher un equipement). POST sert a envoyer des donnees (ex: enregistrer un pret)
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requete prepare permet de separer les donnees du code SQL pour eviter les injections SQL
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
