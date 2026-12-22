@@ -4,6 +4,9 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
 
+
+$titre = "Équipements";
+$page_active = "liste";
 include __DIR__ . '/inc/header.php';
 ?>
 

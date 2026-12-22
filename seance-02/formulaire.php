@@ -61,6 +61,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }   
 
+
+$titre = "Nouveau prêt";
+$page_active = "formulaire";
 include __DIR__ . '/inc/header.php';
 ?>
 
