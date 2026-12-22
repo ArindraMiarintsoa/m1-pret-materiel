@@ -31,9 +31,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+|15:40 | 1 |Completion du schema.sql| | |
+|15:45 | 1 |Completion init.php et db.php| | |
+|16:02 | 1 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -102,23 +102,54 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : 1
 - **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Prompt envoyé** : normalement que vient apres not null d une script sql
+- **Réponse retenue** (résumé) : - UNIQUE : interdit les doublons.
+- DEFAULT : définit une valeur par défaut.
+- CHECK : impose une condition.
+- REFERENCES : définit une clé étrangère
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Apprentissage** (une phrase, avec vos mots) : savoir les syntaxe possible apres not null dans une script sql. 
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 1
 - **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Prompt envoyé** : que veut dire les attributs ATTR_ERRMODE et ATTR_DEFAULT_FETCH_MODE 
+- **Réponse retenue** : PDO::ATTR_ERRMODE	Définit la manière de gérer les erreurs SQL.
+PDO::ATTR_DEFAULT_FETCH_MODE	Définit le format de récupération des données.
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
-- **Apprentissage** :
+- **Apprentissage** : savoir les attributs de pdo
+
+
+### Échange n° 3
+
+- **Partie / niveau** : 1
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : comment  lire et execuer le script dans init.php
+- **Réponse retenue** : $sql = file_get_contents(__DIR__ . '/schema.sql'); , $pdo->exec($sql);
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : connaissance du commande exec
+
+
+### Échange n° 4
+
+- **Partie / niveau** : 1
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : comment executer une requete sql par pdo et quelles sont les diferences entre les fetch , fetchall , fecht,...
+- **Réponse retenue** : $nb = $pdo->query('SELECT COUNT(*) FROM equipements')->fetchColumn();
+echo "Base créée : $nb équipements\n";
+- fetch() récupère une ligne sous forme de tableau.
+- fetchColumn() récupère directement une seule valeur
+- fetchAll() Toutes les lignes restantes
+- **Réponse rejetée ou modifiée** : $stmt = $pdo->query('SELECT * FROM equipements');
+$equipements = $stmt->fetchAll();
+- **Vérification effectuée** :
+- **Apprentissage** : faire et executer une requete 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
