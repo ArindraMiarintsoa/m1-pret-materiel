@@ -81,11 +81,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+- **Requête avec concaténation** (copiez la ligne de code) : $sql = "SELECT * FROM equipements WHERE designation = '" . $q . "'";
+- **Recherche normale** (valeur saisie et résultat) : Vidéoprojecteur. Seul le vidéoprojecteur s'affiche .
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : SELECT * FROM equipements WHERE designation = '' OR '1'='1' , tous les équipements s'affichent car la condition 1 = 1 est vraie 
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+$sql = $pdo->prepare("SELECT * FROM equipements WHERE designation = :q");
+$sql->execute(['q' => $q]);
+- **Résultat après correction** : Aucun équipement ne s'affiche
 
 ### Expérience B : faille XSS
 
