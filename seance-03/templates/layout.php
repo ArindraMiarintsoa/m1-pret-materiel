@@ -37,6 +37,15 @@
         </header>
 
 <?= $contenu ?>
+<?php if (isset($_SESSION['message'])): ?>
+    <div class="container mt-3">
+        <div class="alert alert-success" role="alert">
+            <?= e($_SESSION['message']) ?>
+        </div>
+    </div>
+
+    <?php unset($_SESSION['message']); ?>
+<?php endif; ?>
 
 <footer class="mt-4">
             <p class="text-body-secondary small text-center">© 2026 ITUniversity</p>

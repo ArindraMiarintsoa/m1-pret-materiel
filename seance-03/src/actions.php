@@ -139,6 +139,7 @@ function action_enregistrer(): void
                 );
                 $sql->execute([$id, $emprunteur, $email, $date_sortie, $date_retour_prevue, $remarques]);
                 $pdo->commit();
+                $_SESSION['message'] = 'Prêt enregistré avec succès.';
                 rediriger('/equipements/' . $id);
             }
         } catch (Throwable $th) {
@@ -211,6 +212,6 @@ function action_retour(int $id): void
         }
         erreur(500, 'Erreur lors du retour du prêt.');
     }
-
+    $_SESSION['message'] = 'Prêt rendu avec succès.';
     rediriger('/equipements/' . $pret['equipement_id']);
 }
