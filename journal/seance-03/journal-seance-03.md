@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |18:38 | 1 |	Creation du point d'entree unique, creation de la fonction chemin_courant(), declaration des constantes, modification de la connexion PDO | | |
-| | 2 | | | |
+|20:40 | 2 |	Creation de la table des routes, implementation du routeur, creation des actions provisoires, modification du point d'entree, test des routes |Comprendre la transmission des parametres aux actions |Utilisation de preg_match(), array_shift() et de l'operateur ... |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse : 
+> Réponse : Il permet de transmettre les elements d'un tableau comme arguments individuels a une fonction , Le code 404 indique que le chemin n'existe pas, tandis que le code 405 indique que le chemin existe mais que la methode HTTP utilisee n'est pas autorisee
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 

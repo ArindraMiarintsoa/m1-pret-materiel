@@ -1,40 +1,5 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-if (!$id || $id < 1) {
-    http_response_code(404);
-    exit("Identifiant invalide.");
-}
-
-$sql = $pdo->prepare(
-    "SELECT * FROM equipements WHERE id = :id"
-);
-
-$sql->execute(['id' => $id]);
-$equipement = $sql->fetch();
-
-if (!$equipement) {
-    http_response_code(404);
-    exit("Équipement introuvable.");
-}
-
-$sql_prets = $pdo->prepare(
-    "SELECT * FROM prets 
-     WHERE equipement_id = :id 
-     ORDER BY date_sortie DESC, id DESC"
-);
-
-$sql_prets->execute(['id' => $id]);
-$prets = $sql_prets->fetchAll();
-include __DIR__ . '/inc/header.php';
-?>
-
-    <main class="container my-4">
-        <a class="btn btn-outline-secondary mb-3" href="liste.php">
+<main class="container my-4">
+        <a class="btn btn-outline-secondary mb-3" href="<?= e(url('/equipements')) ?>">
             ← Retour à la liste
         </a>
         <div class="card shadow-sm mb-4">
@@ -48,13 +13,7 @@ include __DIR__ . '/inc/header.php';
                             <?= e($equipement['designation']) ?>
                         </h2>
                     </div>
-                    <?php if ($equipement['etat'] === 'Disponible'): ?>
-                        <span class="badge bg-success">Disponible</span>
-                    <?php elseif ($equipement['etat'] === 'Prêté'): ?>
-                        <span class="badge bg-warning text-dark">Prêté</span>
-                    <?php else: ?>
-                        <span class="badge bg-danger">En panne</span>
-                    <?php endif; ?>
+                    <span class="badge <?= e(classe_etat($equipement['etat'])) ?>"><?= e($equipement['etat']) ?></span>
                 </div>
                 <hr>
                 <div class="row">
@@ -71,7 +30,7 @@ include __DIR__ . '/inc/header.php';
                 <?php if ($equipement['etat'] === 'Disponible'): ?>
                     <div class="text-end">
                         <a class="btn btn-primary"
-                        href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>">
+                        href="<?= e(url('/prets/nouveau?equipement=' . $equipement['id'])) ?>">
                             Emprunter
                         </a>
                     </div>
@@ -88,6 +47,7 @@ include __DIR__ . '/inc/header.php';
                             <th>Date de sortie</th>
                             <th>Retour prévu</th>
                             <th>Retour effectif</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -97,12 +57,19 @@ include __DIR__ . '/inc/header.php';
                                 <td><?= e($pret['date_sortie']) ?></td>
                                 <td><?= e($pret['date_retour_prevue']) ?></td>
                                 <td><?= e($pret['date_retour_effective'] ?? 'Non rendu') ?></td>
+                                <td>
+                                    <?php if ($pret['date_retour_effective'] === null): ?>
+                                        <form method="post" action="<?= e(url('/prets/' . $pret['id'] . '/retour')) ?>">
+                                            <button type="submit" class="btn btn-sm btn-outline-success">Rendre</button>
+                                        </form>
+                                    <?php endif; ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
 
                         <?php if (empty($prets)): ?>
                             <tr>
-                                <td colspan="4">Aucun prêt enregistré.</td>
+                                <td colspan="5">Aucun prêt enregistré.</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>
@@ -110,4 +77,3 @@ include __DIR__ . '/inc/header.php';
             </div>
         </div>
     </main>
-<?php include __DIR__ . '/inc/footer.php'; ?>
