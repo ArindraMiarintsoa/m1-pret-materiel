@@ -5,10 +5,10 @@
 | **Numéro ETU** |ET003575 |
 | **Nom et prénom** | RAKOTOARISOA Miarintsoa Fitia Arindranjahary|
 | **Date** |27/12/2026|
-| **Durée réelle** | |
+| **Durée réelle** | 3h|
 | **Dépôt public** |https://github.com/ArindraMiarintsoa/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 60c4d0e Seance 3 : partie 6 , defi b |
 | **Système et version de PHP** | Windows 11, PHP 8.3.38 |
 
 ---
@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |21:00 | 3 |Migration des anciennes pages, separation de la logique et des affichages, creation des actions et des gabarits, adaptation des liens, ajout du retour de pret, modification de init.php, test des fonctionnalites |Comprendre comment transmettre les donnees aux gabarits |Utilisation de la fonction vue() et de extract() |
 |21:40 | 4 |	Test des routes avec curl, verification des codes HTTP, comparaison des resultats avec les codes attendus | | |
 |21:50 | 5 |Deplacement temporaire de la base dans public/, modification de DB_FILE, test de l'accessibilite des fichiers, remise en place de la base, restauration de la configuration | | |
-| | 6 | | | |
+|22:00 | 6 |Demarrage de la session, ajout des messages de confirmation, affichage des messages dans le layout, test apres enregistrement et retour d'un pret | | |
 
 ### Questions posées par le TP
 
@@ -125,7 +125,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : B
 - **Démarche suivie** :
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
 - **Limites constatées** :
@@ -136,51 +136,51 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Un point d'entree unique est un fichier qui traite toutes les requetes de l'application. Il evite la repetition du code dans plusieurs pages
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour empecher l'acces direct aux fichiers sensibles de l'application
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Il contient le chemin demande et les eventuels parametres. On utilise parse_url() avec PHP_URL_PATH pour isoler le chemin
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> Une erreur 404 indique que la ressource est introuvable. Une erreur 405 indique que la methode HTTP n'est pas autorisee
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start() commence a capturer l'affichage et ob_get_clean() recupere le contenu capture
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Les fonctions sont globales et les requetes SQL sont directement ecrites dans les actions
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : point d'entree unique et du routeur
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1.requetes sql directement ecrite dans les actions
+  2.fonctions globales
+  3.certaines requetes SQL sont repetees dans plusieurs fonctions
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☒ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
