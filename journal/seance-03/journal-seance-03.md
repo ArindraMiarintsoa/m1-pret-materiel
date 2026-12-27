@@ -35,8 +35,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 |18:38 | 1 |	Creation du point d'entree unique, creation de la fonction chemin_courant(), declaration des constantes, modification de la connexion PDO | | |
 |20:40 | 2 |	Creation de la table des routes, implementation du routeur, creation des actions provisoires, modification du point d'entree, test des routes |Comprendre la transmission des parametres aux actions |Utilisation de preg_match(), array_shift() et de l'operateur ... |
-| | 3 | | | |
-| | 4 | | | |
+|21:00 | 3 |Migration des anciennes pages, separation de la logique et des affichages, creation des actions et des gabarits, adaptation des liens, ajout du retour de pret, modification de init.php, test des fonctionnalites |Comprendre comment transmettre les donnees aux gabarits |Utilisation de la fonction vue() et de extract() |
+|21:40 | 4 |	Test des routes avec curl, verification des codes HTTP, comparaison des resultats avec les codes attendus | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -52,7 +52,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul fichier index.php , Chaque ancienne page contenait la connexion a la base de donnees, l'inclusion de l'en-tete et du pied de page
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -101,13 +101,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 3 / Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** :difficulte a separer la logique PHP de l'affichage HTML
+- **Prompt envoyé** : Comment fonctionne la fonction vue() et comment transmettre les donnees aux gabarits ?
+- **Réponse retenue (résumé)** : Utiliser extract() pour rendre les donnees accessibles sous forme de variables, ob_start() pour capturer l'affichage et ob_get_clean() pour recuperer le contenu avant de l'inserer dans le layout
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** :  Test de l'affichage des pages, de l'enregistrement et du retour d'un pret
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris comment separer le traitement des donnees de leur affichage
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
