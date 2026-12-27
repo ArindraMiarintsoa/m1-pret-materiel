@@ -8,7 +8,7 @@
 | **Durée réelle** | 3h|
 | **Dépôt public** |https://github.com/ArindraMiarintsoa/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 60c4d0e Seance 3 : partie 6 , defi b |
+| **Dernier commit** | 08bbc7a Seance 3 : journal auto evaluation |
 | **Système et version de PHP** | Windows 11, PHP 8.3.38 |
 
 ---
