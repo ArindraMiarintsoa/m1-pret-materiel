@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |20:40 | 2 |	Creation de la table des routes, implementation du routeur, creation des actions provisoires, modification du point d'entree, test des routes |Comprendre la transmission des parametres aux actions |Utilisation de preg_match(), array_shift() et de l'operateur ... |
 |21:00 | 3 |Migration des anciennes pages, separation de la logique et des affichages, creation des actions et des gabarits, adaptation des liens, ajout du retour de pret, modification de init.php, test des fonctionnalites |Comprendre comment transmettre les donnees aux gabarits |Utilisation de la fonction vue() et de extract() |
 |21:40 | 4 |	Test des routes avec curl, verification des codes HTTP, comparaison des resultats avec les codes attendus | | |
-| | 5 | | | |
+|21:50 | 5 |Deplacement temporaire de la base dans public/, modification de DB_FILE, test de l'accessibilite des fichiers, remise en place de la base, restauration de la configuration | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -56,7 +56,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers de configuration, les mots de passe et les bases de donnees doivent rester en dehors du dossier public afin d'empecher leur acces direct depuis le navigateur
 
 ---
 
@@ -64,24 +64,24 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` |200 OK |oui |
+| `GET /equipements/` |200 OK |oui |
+| `GET /equipements/3?q=x` |200 OK |oui |
+| `GET /equipements/999` |404 Not Found |oui |
+| `GET /equipements/abc` |404 Not Found |oui |
+| `POST /equipements` |	405 Method Not Allowed |oui |
+| `GET /prets/3/retour` |	405 Method Not Allowed |oui |
+| `POST /prets/3/retour` (prêt déjà rendu) |409 Conflict |oui |
+| `GET /index.php` |	404 Not Found |oui |
 
 ---
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8000/pret.sqlite, code 200. Le fichier est directement telecharge
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : Code 404 pour les trois adresses
+- **Explication du risque** :Un utilisateur peut telecharger la base de donnees et acceder aux informations qu'elle contient
+- **Règle d'architecture retenue** :Les fichiers sensibles doivent etre places en dehors du dossier public pour empecher leur acces direct depuis le navigateur
 
 ---
 
