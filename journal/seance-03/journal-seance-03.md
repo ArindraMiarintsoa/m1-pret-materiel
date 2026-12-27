@@ -33,7 +33,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 |	Creation du point d'entree unique, creation de la fonction chemin_courant(), declaration des constantes, modification de la connexion PDO | | |
+|18:38 | 1 |	Creation du point d'entree unique, creation de la fonction chemin_courant(), declaration des constantes, modification de la connexion PDO | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -91,13 +91,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Niveau 1, guide
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** :Comment fonctionne une variable static en PHP et comment permet-elle d'eviter plusieurs connexions PDO pendant une meme requete ?
+- **Réponse retenue (résumé)** : Une variable statique conserve sa valeur entre les appels à une fonction. La connexion est créée uniquement si cette variable vaut null
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Relecture de la fonction connecter() et verification de la condition de creation de la connexion
+- **Apprentissage (une phrase, avec vos mots)** : reutiliser une même connexion PDO pendant une requête HTTP
 
 ### Échange n° 2
 
