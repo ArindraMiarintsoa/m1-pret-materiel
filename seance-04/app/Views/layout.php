@@ -30,6 +30,12 @@
                                     href="<?= e(url('/prets/nouveau')) ?>">Nouveau prêt
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link <?= $chemin === '/prets/retards' ? 'active' : '' ?>"
+                                    href="<?= e(url('/prets/retards')) ?>">Retards
+                                </a>
+                            </li>
+
                         </ul>
                     </div>
                 </div>

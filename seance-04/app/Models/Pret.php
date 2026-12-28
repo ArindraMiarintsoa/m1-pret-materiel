@@ -26,11 +26,11 @@ class Pret
         $erreurs = [];
 
         if ($valeurs['emprunteur'] === '') {
-            $erreurs[] = 'Le nom de l’emprunteur est obligatoire.';
+            $erreurs[] = 'Le nom de l’emprunteur est obligatoire';
         }
 
         if (!filter_var($valeurs['email'], FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = 'L’adresse e-mail est invalide.';
+            $erreurs[] = 'L’adresse e-mail est invalide';
         }
 
         $id = filter_var(
@@ -39,14 +39,14 @@ class Pret
         );
 
         if (!$id || $id <= 0) {
-            $erreurs[] = 'Veuillez sélectionner un équipement valide.';
+            $erreurs[] = 'Veuillez sélectionner un équipement valide';
         } else {
             $equipement = Equipement::trouver($id);
 
             if (!$equipement) {
-                $erreurs[] = 'Cet équipement n’existe pas.';
+                $erreurs[] = 'Cet équipement n’existe pas';
             } elseif ($equipement['etat'] !== 'Disponible') {
-                $erreurs[] = 'Cet équipement n’est pas disponible.';
+                $erreurs[] = 'Cet équipement n’est pas disponible';
             }
         }
 
@@ -57,21 +57,25 @@ class Pret
         $retour = \DateTime::createFromFormat('!Y-m-d', $dateRetour);
 
         if (!$sortie || $sortie->format('Y-m-d') !== $dateSortie) {
-            $erreurs[] = 'La date de sortie est invalide.';
+            $erreurs[] = 'La date de sortie est invalide';
         }
 
         if (!$retour || $retour->format('Y-m-d') !== $dateRetour) {
-            $erreurs[] = 'La date de retour est invalide.';
+            $erreurs[] = 'La date de retour est invalide';
         }
 
         if (
             $sortie && $retour
             && $sortie->format('Y-m-d') === $dateSortie
             && $retour->format('Y-m-d') === $dateRetour
-            && $retour < $sortie
         ) {
-            $erreurs[] = 'La date de retour doit être postérieure ou égale à la date de sortie.';
+            if ($retour < $sortie) {
+                $erreurs[] = 'La date de retour doit être postérieure ou égale à la date de sortie.';
+            } elseif ($sortie->diff($retour)->days > 14) {
+                $erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
+            }
         }
+
 
         return $erreurs;
     }
@@ -186,4 +190,22 @@ class Pret
             throw $e;
         }
     }
+
+public static function enRetard(): array
+{
+    $stmt = Database::connexion()->prepare(
+        "SELECT prets.*, equipements.reference, equipements.designation,
+                CAST(julianday('now') - julianday(prets.date_retour_prevue) AS INTEGER) AS jours_retard
+         FROM prets
+         JOIN equipements ON equipements.id = prets.equipement_id
+         WHERE prets.date_retour_effective IS NULL
+           AND prets.date_retour_prevue < date('now')
+         ORDER BY prets.date_retour_prevue ASC"
+    );
+
+    $stmt->execute();
+
+    return $stmt->fetchAll();
+}
+
 }

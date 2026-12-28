@@ -37,8 +37,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |20:40 | 2 |	mise en place du chargeur automatique de classes (autoload.php) et adaptation du point d’entrée public/index.php | | |
 |21:58 | 3 |Creation de Request, Controller, Router , des 3 controleurs (Accueil, Equipement, Pret)| noms de vues passes a vue() ne correspondaient pas aux fichiers reels, regex {id} acceptait du texte non numerique, redirections ne pointaient pas vers la bonne page apres un pret ou un retour | correction des appels a vue() (suppression des prefixes), regex changee en \d+ dans Router.php, Pret::rendre() renvoie maintenant l'id de l'equipement pour construire la redirection |
 |23:05 | 4 | Ecriture de tests/modeles.php | | |
-| | 5 | | | |
-| | 6 | | | |
+|23:24 | 5 | Ajout de la regle des 14 jours maximum dans Pret::valider(), grep (Database, echo/html, $_GET/$_POST) et verification des codes HTTP des routes | | |
+|23:40 | 6 |Defi B prêts en retard| | |
 
 ### Questions posées par le TP
 
@@ -60,7 +60,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse : 
+> Réponse : app/Models/Pret.php, seance 2, on a du modifier formulaire.php, ou le code est mele avec le HTML et le SQL, ici un seul endroit a changer
 
 ---
 
@@ -68,19 +68,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies |11 ecrites, 11 reussies |oui |
+| `grep -rn "Database" app/Controllers app/Views` |rien |oui |
+| `grep -rnE "echo <html<div" app/Models` |rien |oui |
+| `grep -rnE "\$_GET\$_POST" app/Models app/Views` |rien |oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) |tous les codes obtenus (200, 404, 405, 302) correspondent |oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :  regle ajoutee dans Pret::valider(), un seul fichier modifie (app/Models/Pret.php)
+- **Même modification dans la séance 2 : fichiers concernés** : fichiers concernes : formulaire.php (validation melangee avec le HTML et le SQL de la page)
+- **Conclusion sur la séparation des responsabilités** :  separer modele/vue/controleur permet de changer une regle de gestion a un seul endroit, sans toucher au HTML ni aux routes
 
 ---
 
@@ -100,13 +100,24 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 3 / 2
 - **Essai seul avant le prompt (durée, résultat)** : /equipements/abc affichait quand meme une page au lieu d'un 404
 - **Prompt envoyé** : le routeur transforme {id} en (?P<id>[^/]+), qui capture n'importe quel texte. Comment limiter cette capture aux chiffres uniquement ?
 - **Réponse retenue (résumé)** : remplacer [^/]+ par \d+ dans le preg_replace du routeur
 - **Réponse rejetée ou modifiée, avec la raison** : 
 - **Vérification effectuée (documentation, test, relecture du code)** : test de /equipements/abc, /equipements/3, /equipements/999 avec curl pour verifier les codes 404/200/404
 - **Apprentissage (une phrase, avec vos mots)** : regex
+
+
+### Échange n° 3
+
+- **Partie / niveau** : 5 / 2
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : comment avoir la duree entre 2 date 
+- **Réponse retenue (résumé)** : $sortie->diff($retour)
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : 
+- **Apprentissage (une phrase, avec vos mots)** : fonction diff
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -124,10 +135,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** :ajout de Pret::enRetard() dans le modele , ajout route GET /prets/retards, de la methode retards() dans PretController, et de la vue retards.php
 - **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : le calcul du retard se base sur la date du serveur pas sur un fuseau horaire precis , pas de pagination ,   pas de tri 
 
 ---
 
@@ -135,36 +146,36 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> modele : gere les donnees et les regles metier , vue : affiche les informations , controleur : reçoit les requetes, appelle les modeles et transmet les donnees aux vues 
 
-**2. Deux règles de dépendance entre modèle, vue et contrôleur**
+**2. Deux règles de dépendance entre modèle, vue et contrôleur** 
 
-> 
+> Le modele ne depend pas de la vue et la vue ne communique pas directement avec la base de donnees
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> permet de charger une classe sans écrire manuellement un require à chaque utilisation , il associe le nom de la classe à son chemin de fichier
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Pour verifier directement que les methodes et les regles métier fonctionnent correctement, sans être perturbé par les problèmes d'affichage 
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Static : appartient a la classe et s'appelle sans creer d'objet ex : Equipement::tous() , Instance : appartient e un objet et necessite de creer une instance pour etre appelee, ex : $request->get('equipement_id')
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Il ne possède pas toutes les fonctionnalite et protections d'un framework pro , gérer soi-même  la validation, la securite et les erreurs ,...
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : MVC
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 40
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
   1.
   2.

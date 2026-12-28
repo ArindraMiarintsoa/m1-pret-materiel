@@ -49,6 +49,12 @@ class PretController extends Controller
 
         $this->rediriger('/equipements/' . $valeurs['equipement_id']);
     }
+    public function retards(): void
+    {
+        $this->vue('retards', [
+            'prets' => Pret::enRetard()
+        ]);
+    }
 
     public function retour(int $id): void
     {
