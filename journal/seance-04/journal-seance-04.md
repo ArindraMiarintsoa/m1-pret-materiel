@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |20:15 | 1 |Creation : Database.php, connexion PDO/SQLite, du modele equipement, ecriture des methodes trouver(), tous(), disponibles(), estDisponible() et decompte() | | |
 |20:40 | 2 |	mise en place du chargeur automatique de classes (autoload.php) et adaptation du point d’entrée public/index.php | | |
 |21:58 | 3 |Creation de Request, Controller, Router , des 3 controleurs (Accueil, Equipement, Pret)| noms de vues passes a vue() ne correspondaient pas aux fichiers reels, regex {id} acceptait du texte non numerique, redirections ne pointaient pas vers la bonne page apres un pret ou un retour | correction des appels a vue() (suppression des prefixes), regex changee en \d+ dans Router.php, Pret::rendre() renvoie maintenant l'id de l'equipement pour construire la redirection |
-|23:10 | 4 | | | |
+|23:05 | 4 | Ecriture de tests/modeles.php | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,11 +56,11 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : tout ce qui depend d'une vraie requete HTTP reste impossible a tester ,  routage (404/405), la lecture de l'URL et de $_GET/$_POST, les redirections, et le rendu HTML des views
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : 
 
 ---
 
