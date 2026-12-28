@@ -4,14 +4,22 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Models\Pret;
+use App\Models\Equipement;
 
 class PretController extends Controller
 {
     public function formulaire(): void
     {
-        $this->vue('prets/formulaire', [
+        $valeurs = [
+            'equipement_id' => $this->request->get('equipement_id')
+        ];
+
+        $equipements = Equipement::disponibles();
+
+        $this->vue('formulaire', [
             'erreurs' => [],
-            'valeurs' => []
+            'valeurs' => $valeurs,
+            'equipements' => $equipements
         ]);
     }
 
@@ -29,22 +37,23 @@ class PretController extends Controller
         $erreurs = Pret::valider($valeurs);
 
         if (!empty($erreurs)) {
-            $this->vue('prets/formulaire', [
+            $this->vue('formulaire', [
                 'erreurs' => $erreurs,
-                'valeurs' => $valeurs
+                'valeurs' => $valeurs,
+                'equipements' => Equipement::disponibles()
             ]);
             return;
         }
 
         Pret::enregistrer($valeurs);
 
-        $this->rediriger('/prets');
+        $this->rediriger('/equipements/' . $valeurs['equipement_id']);
     }
 
     public function retour(int $id): void
     {
-        Pret::rendre($id);
+        $idEquipement = Pret::rendre($id);
 
-        $this->rediriger('/equipements');
+        $this->rediriger('/equipements/' . $idEquipement);
     }
 }

@@ -20,7 +20,7 @@ class Router
         foreach ($this->routes as [$methodeRoute, $motif, $action]) {
             $motifRegex = preg_replace(
                 '#\{([a-zA-Z_][a-zA-Z0-9_]*)\}#',
-                '(?P<$1>[^/]+)',
+                '(?P<$1>\d++)',
                 $motif
             );
 

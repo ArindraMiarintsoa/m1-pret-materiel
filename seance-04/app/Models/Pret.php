@@ -134,7 +134,7 @@ class Pret
         }
     }
 
-    public static function rendre(int $id): void
+    public static function rendre(int $id): int
     {
         $pdo = Database::connexion();
 
@@ -180,7 +180,7 @@ class Pret
             ]);
 
             $pdo->commit();
-
+            return (int) $pret['equipement_id'];
         } catch (\Throwable $e) {
             $pdo->rollBack();
             throw $e;

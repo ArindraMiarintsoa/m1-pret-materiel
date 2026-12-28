@@ -35,8 +35,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 |20:15 | 1 |Creation : Database.php, connexion PDO/SQLite, du modele equipement, ecriture des methodes trouver(), tous(), disponibles(), estDisponible() et decompte() | | |
 |20:40 | 2 |	mise en place du chargeur automatique de classes (autoload.php) et adaptation du point d’entrée public/index.php | | |
-| | 3 | | | |
-| | 4 | | | |
+|21:58 | 3 |Creation de Request, Controller, Router , des 3 controleurs (Accueil, Equipement, Pret)| noms de vues passes a vue() ne correspondaient pas aux fichiers reels, regex {id} acceptait du texte non numerique, redirections ne pointaient pas vers la bonne page apres un pret ou un retour | correction des appels a vue() (suppression des prefixes), regex changee en \d+ dans Router.php, Pret::rendre() renvoie maintenant l'id de l'equipement pour construire la redirection |
+|23:10 | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -52,7 +52,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : le router l'appelle depuis l'exterieur de Controller, il n'en est pas une sous-classe ,donc erreur() doit etre public pour que le router y ait acces . la validation devient testable sans navigateur, reutilisable par d'autres controleurs, et le controleur reste court
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -101,12 +101,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 2
 
 - **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Essai seul avant le prompt (durée, résultat)** : /equipements/abc affichait quand meme une page au lieu d'un 404
+- **Prompt envoyé** : le routeur transforme {id} en (?P<id>[^/]+), qui capture n'importe quel texte. Comment limiter cette capture aux chiffres uniquement ?
+- **Réponse retenue (résumé)** : remplacer [^/]+ par \d+ dans le preg_replace du routeur
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : test de /equipements/abc, /equipements/3, /equipements/999 avec curl pour verifier les codes 404/200/404
+- **Apprentissage (une phrase, avec vos mots)** : regex
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

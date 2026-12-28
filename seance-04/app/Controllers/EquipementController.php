@@ -14,7 +14,7 @@ class EquipementController extends Controller
 
         $equipements = Equipement::tous($recherche);
 
-        $this->vue('equipements/liste', [
+        $this->vue('liste', [
             'equipements' => $equipements,
             'recherche' => $recherche
         ]);
@@ -31,7 +31,7 @@ class EquipementController extends Controller
 
         $prets = Pret::deEquipement($id);
 
-        $this->vue('equipements/detail', [
+        $this->vue('detail', [
             'equipement' => $equipement,
             'prets' => $prets
         ]);
