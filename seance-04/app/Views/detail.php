@@ -30,7 +30,7 @@
                 <?php if ($equipement['etat'] === 'Disponible'): ?>
                     <div class="text-end">
                         <a class="btn btn-primary"
-                        href="<?= e(url('/prets/nouveau?equipement=' . $equipement['id'])) ?>">
+                        href="<?= e(url('/prets/nouveau?equipement_id=' . $equipement['id'])) ?>">
                             Emprunter
                         </a>
                     </div>

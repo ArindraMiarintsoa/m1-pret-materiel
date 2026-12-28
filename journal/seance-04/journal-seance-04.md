@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |20:15 | 1 |Creation : Database.php, connexion PDO/SQLite, du modele equipement, ecriture des methodes trouver(), tous(), disponibles(), estDisponible() et decompte() | | |
-| | 2 | | | |
+|20:40 | 2 |	mise en place du chargeur automatique de classes (autoload.php) et adaptation du point d’entrée public/index.php | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : quand il rencontre une classe qui n’a pas encore été chargée , le fichier ne sera pas trouvé et PHP ne pourra pas charger la classe
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
