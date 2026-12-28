@@ -90,13 +90,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** :  1 / guidé 
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : Comment ecrire une requete SQL permettant de rechercher un enregistrement a partir d’un mot ou d’une partie d’un texte, sans devoir saisir le texte complet ?
+- **Réponse retenue (résumé)** : Utiliser LIKE avec les caractères % pour effectuer une recherche partielle 
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test requete 
+- **Apprentissage (une phrase, avec vos mots)** : utilisation de LIKE et % pour rechercher un texte
 
 ### Échange n° 2
 
